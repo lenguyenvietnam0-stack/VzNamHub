@@ -1,5 +1,5 @@
 --[[ ═══════════════════════════════════════════════════════
-     VzNamHub : Toạ Độ - Steal an Egg Edition (Full Info + Bypass) - FIXED TABS
+     VzNamHub : Toạ Độ - Steal an Egg Edition (Full Info + Bypass) - FIXED TABS + ESP BOOK + PART INSPECTOR
      ═══════════════════════════════════════════════════════ ]]
 
 -- ═════════════════ LỚP TƯƠNG THÍCH (Chạy được trên cả Studio lẫn Executor) ═════════════════
@@ -56,8 +56,8 @@ local _lastSafePos = nil
 -- ═════════════════ KHAI BÁO CÁC BIẾN DÙNG CHUNG (GLOBAL LOCAL) ═════════════════
 local ScreenGui, MainFrame, LoadingGui, flowerBtn, fStroke
 local SidebarPanel, ContentContainer
-local SidebarScroll, ActiveTabTitle          -- [FIX] dùng chung cho mọi khối do...end
-local ApplyTheme, UpdateAllStrokes           -- [FIX] ApplyConfig cần gọi được 2 hàm này
+local SidebarScroll, ActiveTabTitle
+local ApplyTheme, UpdateAllStrokes
 local speedBarFill, speedValLbl, teleportToggleBtn, teleportToggleDot
 local bypassSpeedFill, bypassSpeedLbl, bypassJumpFill, bypassJumpLbl
 local volumeBarFill, volumeLabel, transBarFill, transLabel
@@ -307,6 +307,11 @@ do
     fStroke = Instance.new("UIStroke", flowerBtn)
     fStroke.Thickness, fStroke.Color = 2.5, Color3.fromRGB(255, 105, 180)
     table.insert(AllUIStrokes, fStroke)
+    
+    Track(flowerBtn.MouseButton1Click:Connect(function()
+        MainFrame.Visible = not MainFrame.Visible
+        if MainFrame.Visible then flowerBtn.Text = "✕"; fStroke.Color = Color3.fromRGB(255, 80, 80) else flowerBtn.Text = "🌸"; fStroke.Color = Color3.fromRGB(255, 105, 180) end
+    end))
 
     local ResizeBtn = Instance.new("TextButton", MainFrame)
     ResizeBtn.Size, ResizeBtn.Position = UDim2.new(0, 18, 0, 18), UDim2.new(1, -18, 1, -18)
@@ -365,7 +370,6 @@ do
     SidebarPanel.BackgroundColor3, SidebarPanel.BorderSizePixel = Color3.fromRGB(15,16,22), 0
     Corner(SidebarPanel, UDim.new(0, 6)); Stroke(SidebarPanel, Color3.fromRGB(0,191,255), 1)
 
-    -- [FIX] bỏ "local" để gán vào biến dùng chung
     SidebarScroll = Instance.new("ScrollingFrame", SidebarPanel)
     SidebarScroll.Size, SidebarScroll.Position = UDim2.new(1, -4, 1, -8), UDim2.new(0, 2, 0, 4)
     SidebarScroll.BackgroundTransparency, SidebarScroll.BorderSizePixel, SidebarScroll.ScrollBarThickness, SidebarScroll.ClipsDescendants = 1, 0, 2, true
@@ -384,7 +388,6 @@ do
 
     local ContentHeader = Instance.new("Frame", ContentContainer)
     ContentHeader.Size, ContentHeader.BackgroundTransparency = UDim2.new(1, 0, 0, 26), 1
-    -- [FIX] bỏ "local" để các tab khác đổi được tiêu đề
     ActiveTabTitle = Instance.new("TextLabel", ContentHeader)
     ActiveTabTitle.Size, ActiveTabTitle.Position = UDim2.new(1, -30, 1, 0), UDim2.new(0, 6, 0, 0)
     ActiveTabTitle.BackgroundTransparency, ActiveTabTitle.Text = 1, ""
@@ -394,7 +397,6 @@ do
     HeaderDivider.Size, HeaderDivider.Position = UDim2.new(1, 0, 0, 1), UDim2.new(0, 0, 0, 26)
     HeaderDivider.BackgroundColor3, HeaderDivider.BorderSizePixel = Color3.fromRGB(0,191,255), 0
 
-    -- Các nút Tabs
     local function CreateTabBtn(order, text, scroll, ind)
         local btn = Instance.new("TextButton", SidebarScroll)
         btn.LayoutOrder, btn.Size = order, UDim2.new(1, 0, 0, 26)
@@ -415,7 +417,6 @@ do
         return btn, ind
     end
 
-    -- TAB HOME
     local homeScroll = Instance.new("ScrollingFrame", ContentContainer)
     homeScroll.Size, homeScroll.Position = UDim2.new(1, -12, 1, -29), UDim2.new(0, 6, 0, 28)
     homeScroll.BackgroundTransparency, homeScroll.BorderSizePixel, homeScroll.ScrollBarThickness, homeScroll.Visible, homeScroll.ClipsDescendants = 1, 0, 3, false, true
@@ -631,177 +632,168 @@ do
 
     CreateCoordPoint("Điểm 1", 3384.41, 70.27, -350.64)
     CreateCoordPoint("Điểm 2", 523.90, 70.27, -359.41)
+
     -- =======================================================
--- TÍNH NĂNG ESP SÁCH (TÍCH HỢP VÀO HUB)
--- =======================================================
-local espBookToggleBtn = Instance.new("TextButton", coordScroll)
-espBookToggleBtn.LayoutOrder, espBookToggleBtn.Size, espBookToggleBtn.BackgroundColor3 = 3, UDim2.new(1, 0, 0, 34), Color3.fromRGB(55,12,40)
-espBookToggleBtn.BackgroundTransparency, espBookToggleBtn.Text = 0, " → ESP SÁCH"
-espBookToggleBtn.TextColor3, espBookToggleBtn.TextSize, espBookToggleBtn.Font = Color3.fromRGB(255,255,255), 10, Enum.Font.GothamBold
-espBookToggleBtn.TextXAlignment = Enum.TextXAlignment.Center
-Corner(espBookToggleBtn); Stroke(espBookToggleBtn); RegTheme(espBookToggleBtn, "Secondary")
+    -- TÍNH NĂNG ESP SÁCH TÍCH HỢP
+    -- =======================================================
+    local espBookToggleBtn = Instance.new("TextButton", coordScroll)
+    espBookToggleBtn.LayoutOrder, espBookToggleBtn.Size, espBookToggleBtn.BackgroundColor3 = 3, UDim2.new(1, 0, 0, 34), Color3.fromRGB(55,12,40)
+    espBookToggleBtn.BackgroundTransparency, espBookToggleBtn.Text = 0, " → ESP SÁCH"
+    espBookToggleBtn.TextColor3, espBookToggleBtn.TextSize, espBookToggleBtn.Font = Color3.fromRGB(255,255,255), 10, Enum.Font.GothamBold
+    espBookToggleBtn.TextXAlignment = Enum.TextXAlignment.Center
+    Corner(espBookToggleBtn); Stroke(espBookToggleBtn); RegTheme(espBookToggleBtn, "Secondary")
+    
+    local espBookContent = Instance.new("Frame", coordScroll)
+    espBookContent.LayoutOrder, espBookContent.Size, espBookContent.AutomaticSize, espBookContent.BackgroundTransparency, espBookContent.Visible = 4, UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y, 1, false
+    local espBookLayout = Instance.new("UIListLayout", espBookContent)
+    espBookLayout.SortOrder, espBookLayout.Padding, espBookLayout.HorizontalAlignment = Enum.SortOrder.LayoutOrder, UDim.new(0, 5), Enum.HorizontalAlignment.Center
+    
+    Track(espBookToggleBtn.MouseButton1Click:Connect(function()
+        espBookContent.Visible = not espBookContent.Visible
+        espBookToggleBtn.Text = espBookContent.Visible and " ↓ ESP SÁCH" or " → ESP SÁCH"
+    end))
 
-local espBookContent = Instance.new("Frame", coordScroll)
-espBookContent.LayoutOrder, espBookContent.Size, espBookContent.AutomaticSize, espBookContent.BackgroundTransparency, espBookContent.Visible = 4, UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y, 1, false
-local espBookLayout = Instance.new("UIListLayout", espBookContent)
-espBookLayout.SortOrder, espBookLayout.Padding, espBookLayout.HorizontalAlignment = Enum.SortOrder.LayoutOrder, UDim.new(0, 5), Enum.HorizontalAlignment.Center
+    local isBookESPEnabled = false
+    local bookFilterNumber = nil
+    local activeBookESP = {}
+    local espBookStatusLbl
 
-Track(espBookToggleBtn.MouseButton1Click:Connect(function()
-    espBookContent.Visible = not espBookContent.Visible
-    espBookToggleBtn.Text = espBookContent.Visible and " ↓ ESP SÁCH" or " → ESP SÁCH"
-end))
-
--- Biến logic ESP Sách
-local isBookESPEnabled = false
-local bookFilterNumber = nil
-local activeBookESP = {}
-
-local function removeBookESP(object)
-    if activeBookESP[object] then
-        pcall(function() activeBookESP[object].box:Destroy() end)
-        pcall(function() activeBookESP[object].billboard:Destroy() end)
-        activeBookESP[object] = nil
+    local function removeBookESP(object)
+        if activeBookESP[object] then
+            pcall(function() activeBookESP[object].box:Destroy() end)
+            pcall(function() activeBookESP[object].billboard:Destroy() end)
+            activeBookESP[object] = nil
+        end
     end
-end
 
--- Hàm tạo ESP
-local function scanForBooks()
-    local count = 0
-    for _, obj in pairs(workspace:GetDescendants()) do
-        if obj:IsA("ProximityPrompt") then
-            local textToSearch = (obj.ActionText or "") .. " " .. (obj.ObjectText or "")
-            local bookNumStr = string.match(textToSearch, "[Bb]ook%s*#?%s*(%d+)")
-            
-            if bookNumStr and not string.find(textToSearch, "Deliver") and not string.find(textToSearch, "Giao") then
-                local bookNum = tonumber(bookNumStr)
-                local bookPart = obj.Parent
-                
-                -- Tìm BasePart (đề phòng sách nằm trong Model)
-                while bookPart and not bookPart:IsA("BasePart") and bookPart ~= workspace do bookPart = bookPart.Parent end
-                
-                if bookPart and bookPart:IsA("BasePart") then
-                    local shouldESP = false
-                    if bookFilterNumber then
-                        if bookNum == bookFilterNumber then shouldESP = true end
-                    else
-                        shouldESP = true
-                    end
-
-                    if shouldESP then
-                        count = count + 1
-                        if not activeBookESP[bookPart] then
-                            local box = Instance.new("BoxHandleAdornment")
-                            box.Name = "BookESP_Box"
-                            box.Adornee = bookPart
-                            box.AlwaysOnTop = true
-                            box.ZIndex = 10
-                            box.Size = bookPart.Size + Vector3.new(0.5, 0.5, 0.5)
-                            box.Transparency = 0.3
-                            box.Color3 = Color3.fromRGB(0, 255, 0)
-                            box.Parent = bookPart
-                            
-                            local billboard = Instance.new("BillboardGui")
-                            billboard.Name = "BookESP_Billboard"
-                            billboard.Adornee = bookPart
-                            billboard.Size = UDim2.new(0, 100, 0, 50)
-                            billboard.StudsOffset = Vector3.new(0, 1.5, 0)
-                            billboard.AlwaysOnTop = true
-                            
-                            local text = Instance.new("TextLabel")
-                            text.Parent = billboard
-                            text.Size = UDim2.new(1, 0, 1, 0)
-                            text.BackgroundTransparency = 1
-                            text.Text = "SÁCH #"..bookNum
-                            text.TextColor3 = Color3.fromRGB(0, 255, 0)
-                            text.TextStrokeTransparency = 0
-                            text.TextScaled = true
-                            text.Font = Enum.Font.GothamBold
-                            
-                            billboard.Parent = bookPart
-                            activeBookESP[bookPart] = {box = box, billboard = billboard}
+    local function scanForBooks()
+        local count = 0
+        for _, obj in pairs(workspace:GetDescendants()) do
+            if obj:IsA("ProximityPrompt") then
+                local textToSearch = (obj.ActionText or "") .. " " .. (obj.ObjectText or "")
+                local bookNumStr = string.match(textToSearch, "[Bb]ook%s*#?%s*(%d+)")
+                if bookNumStr and not string.find(textToSearch, "Deliver") and not string.find(textToSearch, "Giao") then
+                    local bookNum = tonumber(bookNumStr)
+                    local bookPart = obj.Parent
+                    while bookPart and not bookPart:IsA("BasePart") and bookPart ~= workspace do bookPart = bookPart.Parent end
+                    if bookPart and bookPart:IsA("BasePart") then
+                        local shouldESP = false
+                        if bookFilterNumber then
+                            if bookNum == bookFilterNumber then shouldESP = true end
+                        else
+                            shouldESP = true
                         end
-                    else
-                        if activeBookESP[bookPart] then removeBookESP(bookPart) end
+                        if shouldESP then
+                            count = count + 1
+                            if not activeBookESP[bookPart] then
+                                local box = Instance.new("BoxHandleAdornment")
+                                box.Name = "BookESP_Box"
+                                box.Adornee = bookPart
+                                box.AlwaysOnTop = true
+                                box.ZIndex = 10
+                                box.Size = bookPart.Size + Vector3.new(0.5, 0.5, 0.5)
+                                box.Transparency = 0.3
+                                box.Color3 = Color3.fromRGB(0, 255, 0)
+                                box.Parent = bookPart
+                                
+                                local billboard = Instance.new("BillboardGui")
+                                billboard.Name = "BookESP_Billboard"
+                                billboard.Adornee = bookPart
+                                billboard.Size = UDim2.new(0, 100, 0, 50)
+                                billboard.StudsOffset = Vector3.new(0, 1.5, 0)
+                                billboard.AlwaysOnTop = true
+                                
+                                local text = Instance.new("TextLabel")
+                                text.Parent = billboard
+                                text.Size = UDim2.new(1, 0, 1, 0)
+                                text.BackgroundTransparency = 1
+                                text.Text = "SÁCH #"..bookNum
+                                text.TextColor3 = Color3.fromRGB(0, 255, 0)
+                                text.TextStrokeTransparency = 0
+                                text.TextScaled = true
+                                text.Font = Enum.Font.GothamBold
+                                
+                                billboard.Parent = bookPart
+                                activeBookESP[bookPart] = {box = box, billboard = billboard}
+                            end
+                        else
+                            if activeBookESP[bookPart] then removeBookESP(bookPart) end
+                        end
                     end
                 end
             end
         end
+        for obj, _ in pairs(activeBookESP) do
+            if not obj.Parent or not obj:IsDescendantOf(workspace) then removeBookESP(obj) end
+        end
+        return count
     end
-    
-    for obj, _ in pairs(activeBookESP) do
-        if not obj.Parent or not obj:IsDescendantOf(workspace) then removeBookESP(obj) end
-    end
-    return count
-end
 
--- Vòng lặp chạy ngầm quét sách
-task.spawn(function()
-    while task.wait(1) do
-        if isBookESPEnabled then
-            local total = scanForBooks()
-            if espBookStatusLbl then
-                espBookStatusLbl.Text = "Tìm thấy: " .. total .. " cuốn sách."
+    task.spawn(function()
+        while ScreenGui and ScreenGui.Parent do
+            task.wait(1)
+            if isBookESPEnabled then
+                local total = scanForBooks()
+                if espBookStatusLbl then
+                    espBookStatusLbl.Text = "Tìm thấy: " .. total .. " cuốn sách."
+                end
             end
         end
-    end
-end)
+    end)
 
--- Nút Bật/Tắt ESP
-local espToggleSwitch, espToggleBtnObj, espToggleDot = CreateToggle(espBookContent, 1, "Bật/Tắt ESP Sách",
-    function() return isBookESPEnabled end,
-    function(v) 
-        isBookESPEnabled = v
-        if not v then
-            for obj, _ in pairs(activeBookESP) do removeBookESP(obj) end
-            if espBookStatusLbl then espBookStatusLbl.Text = "Đã tắt ESP." end
+    local espToggleSwitch, espToggleBtnObj, espToggleDot = CreateToggle(espBookContent, 1, "Bật/Tắt ESP Sách",
+        function() return isBookESPEnabled end,
+        function(v) 
+            isBookESPEnabled = v
+            if not v then
+                for obj, _ in pairs(activeBookESP) do removeBookESP(obj) end
+                if espBookStatusLbl then espBookStatusLbl.Text = "Đã tắt ESP." end
+            else
+                scanForBooks()
+            end
+        end)
+    espToggleSwitch.BackgroundColor3 = Color3.fromRGB(70,15,50)
+    RegTheme(espToggleSwitch, "Primary")
+
+    local espFilterFrame = Instance.new("Frame", espBookContent)
+    espFilterFrame.LayoutOrder, espFilterFrame.Size, espFilterFrame.BackgroundColor3 = 2, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
+    espFilterFrame.BackgroundTransparency = 0
+    Corner(espFilterFrame); Stroke(espFilterFrame); RegTheme(espFilterFrame, "Primary")
+    
+    local espFilterBox = Instance.new("TextBox", espFilterFrame)
+    espFilterBox.Size, espFilterBox.Position, espFilterBox.BackgroundColor3 = UDim2.new(1, -70, 0, 20), UDim2.new(0, 5, 0.5, -10), Color3.fromRGB(12,12,17)
+    espFilterBox.BackgroundTransparency, espFilterBox.Text, espFilterBox.TextColor3, espFilterBox.PlaceholderText = 0, "", Color3.fromRGB(255,255,255), "Số sách (VD: 104)"
+    espFilterBox.PlaceholderColor3, espFilterBox.TextSize, espFilterBox.Font = Color3.fromRGB(150,155,165), 8, Enum.Font.Code
+    espFilterBox.ClearTextOnFocus = false
+    Corner(espFilterBox, UDim.new(0, 4)); Stroke(espFilterBox); RegTheme(espFilterBox, "Input")
+
+    local espFilterBtn = Instance.new("TextButton", espFilterFrame)
+    espFilterBtn.Size, espFilterBtn.Position, espFilterBtn.BackgroundColor3 = UDim2.new(0, 55, 0, 20), UDim2.new(1, -60, 0.5, -10), Color3.fromRGB(50, 150, 50)
+    espFilterBtn.BackgroundTransparency, espFilterBtn.Text, espFilterBtn.TextColor3, espFilterBtn.TextSize, espFilterBtn.Font = 0, "LỌC", Color3.fromRGB(255,255,255), 8, Enum.Font.GothamBold
+    Corner(espFilterBtn, UDim.new(0, 4)); Stroke(espFilterBtn)
+
+    Track(espFilterBtn.MouseButton1Click:Connect(function()
+        local inputText = string.match(espFilterBox.Text, "%d+")
+        if inputText then
+            bookFilterNumber = tonumber(inputText)
+            espFilterBtn.Text = "Đã Lọc"
+            espFilterBtn.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
         else
+            bookFilterNumber = nil
+            espFilterBtn.Text = "LỌC"
+            espFilterBtn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
+        end
+        if isBookESPEnabled then 
+            for obj, _ in pairs(activeBookESP) do removeBookESP(obj) end
             scanForBooks()
         end
-    end)
-espToggleSwitch.BackgroundColor3 = Color3.fromRGB(70,15,50)
-RegTheme(espToggleSwitch, "Primary")
+    end))
 
--- Khung nhập số lọc
-local espFilterFrame = Instance.new("Frame", espBookContent)
-espFilterFrame.LayoutOrder, espFilterFrame.Size, espFilterFrame.BackgroundColor3 = 2, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
-espFilterFrame.BackgroundTransparency = 0
-Corner(espFilterFrame); Stroke(espFilterFrame); RegTheme(espFilterFrame, "Primary")
-
-local espFilterBox = Instance.new("TextBox", espFilterFrame)
-espFilterBox.Size, espFilterBox.Position, espFilterBox.BackgroundColor3 = UDim2.new(1, -70, 0, 20), UDim2.new(0, 5, 0.5, -10), Color3.fromRGB(12,12,17)
-espFilterBox.BackgroundTransparency, espFilterBox.Text, espFilterBox.TextColor3, espFilterBox.PlaceholderText = 0, "", Color3.fromRGB(255,255,255), "Nhập số sách (VD: 104)"
-espFilterBox.PlaceholderColor3, espFilterBox.TextSize, espFilterBox.Font = Color3.fromRGB(150,155,165), 8, Enum.Font.Code
-espFilterBox.ClearTextOnFocus = false
-Corner(espFilterBox, UDim.new(0, 4)); Stroke(espFilterBox); RegTheme(espFilterBox, "Input")
-
-local espFilterBtn = Instance.new("TextButton", espFilterFrame)
-espFilterBtn.Size, espFilterBtn.Position, espFilterBtn.BackgroundColor3 = UDim2.new(0, 55, 0, 20), UDim2.new(1, -60, 0.5, -10), Color3.fromRGB(50, 150, 50)
-espFilterBtn.BackgroundTransparency, espFilterBtn.Text, espFilterBtn.TextColor3, espFilterBtn.TextSize, espFilterBtn.Font = 0, "LỌC", Color3.fromRGB(255,255,255), 8, Enum.Font.GothamBold
-Corner(espFilterBtn, UDim.new(0, 4)); Stroke(espFilterBtn)
-
-Track(espFilterBtn.MouseButton1Click:Connect(function()
-    local inputText = string.match(espFilterBox.Text, "%d+")
-    if inputText then
-        bookFilterNumber = tonumber(inputText)
-        espFilterBtn.Text = "Đã Lọc"
-        espFilterBtn.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
-    else
-        bookFilterNumber = nil
-        espFilterBtn.Text = "LỌC"
-        espFilterBtn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
-    end
-    if isBookESPEnabled then 
-        for obj, _ in pairs(activeBookESP) do removeBookESP(obj) end -- Xóa cũ
-        scanForBooks() -- Quét lại
-    end
-end))
-
--- Label trạng thái
-local espBookStatusLbl = Instance.new("TextLabel", espBookContent)
-espBookStatusLbl.LayoutOrder, espBookStatusLbl.Size, espBookStatusLbl.BackgroundTransparency = 3, UDim2.new(1, 0, 0, 20), 1
-espBookStatusLbl.Text, espBookStatusLbl.TextColor3, espBookStatusLbl.TextSize = "Chưa bật ESP.", Color3.fromRGB(200,200,200), 8
-espBookStatusLbl.Font = Enum.Font.Gotham
--- =======================================================
+    espBookStatusLbl = Instance.new("TextLabel", espBookContent)
+    espBookStatusLbl.LayoutOrder, espBookStatusLbl.Size, espBookStatusLbl.BackgroundTransparency = 3, UDim2.new(1, 0, 0, 20), 1
+    espBookStatusLbl.Text, espBookStatusLbl.TextColor3, espBookStatusLbl.TextSize = "Chưa bật ESP.", Color3.fromRGB(200,200,200), 8
+    espBookStatusLbl.Font = Enum.Font.Gotham
+    -- =======================================================
 
     local addPointFrame = Instance.new("Frame", content)
     addPointFrame.LayoutOrder, addPointFrame.Size, addPointFrame.AutomaticSize, addPointFrame.BackgroundColor3 = 3, UDim2.new(1, 0, 0, 0), Enum.AutomaticSize.Y, Color3.fromRGB(70,15,50)
@@ -907,6 +899,126 @@ espBookStatusLbl.Font = Enum.Font.Gotham
     RefreshPointsDropdown()
 end
 
+-- =======================================================
+-- TAB PART INSPECTOR
+-- =======================================================
+do
+    local partScroll = Instance.new("ScrollingFrame", ContentContainer)
+    partScroll.Size, partScroll.Position = UDim2.new(1, -12, 1, -29), UDim2.new(0, 6, 0, 28)
+    partScroll.BackgroundTransparency, partScroll.BorderSizePixel, partScroll.ScrollBarThickness, partScroll.Visible, partScroll.ClipsDescendants = 1, 0, 3, false, true
+    local partLayout = Instance.new("UIListLayout", partScroll)
+    partLayout.SortOrder, partLayout.Padding, partLayout.HorizontalAlignment = Enum.SortOrder.LayoutOrder, UDim.new(0, 5), Enum.HorizontalAlignment.Center
+    local partPad = Instance.new("UIPadding", partScroll)
+    partPad.PaddingLeft, partPad.PaddingRight, partPad.PaddingTop = UDim.new(0,4), UDim.new(0,10), UDim.new(0,4)
+    Track(partLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        partScroll.CanvasSize = UDim2.new(0, 0, 0, partLayout.AbsoluteContentSize.Y + 20)
+    end))
+
+    local tabBtn = Instance.new("TextButton", SidebarScroll)
+    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 4, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
+    tabBtn.BackgroundTransparency, tabBtn.Text = 0, " 🔍 PART INSPECTOR"
+    tabBtn.TextColor3, tabBtn.TextSize, tabBtn.Font = Color3.fromRGB(255,255,255), 8, Enum.Font.Gotham
+    tabBtn.TextXAlignment = Enum.TextXAlignment.Left
+    Corner(tabBtn); RegTheme(tabBtn, "Primary")
+    local ind = Instance.new("Frame", tabBtn)
+    ind.Size, ind.Position, ind.BackgroundColor3, ind.BorderSizePixel, ind.Visible = UDim2.new(0, 3, 0, 12), UDim2.new(0, 0, 0.5, -6), Color3.fromRGB(255,105,180), 0, false
+    Corner(ind, UDim.new(0, 2))
+    Track(tabBtn.MouseButton1Click:Connect(function()
+        for _, t in pairs(Tabs) do t.Container.Visible = false; if t.Indicator then t.Indicator.Visible = false end end
+        partScroll.Visible, ind.Visible = true, true
+        ActiveTabTitle.Text = "🔍 PART INSPECTOR"
+    end))
+    table.insert(Tabs, {Container = partScroll, Indicator = ind})
+
+    -- Bật tắt Click mode
+    local isInspecting = false
+    local currentTarget = nil
+    local highlightBox = nil
+    local lastClickTime = 0
+    local mouse = localPlayer:GetMouse()
+
+    local inspectToggle = CreateToggle(partScroll, 1, "Bật chế độ Click xem Part",
+        function() return isInspecting end,
+        function(v) 
+            isInspecting = v
+            if not v and highlightBox then
+                highlightBox:Destroy()
+                highlightBox = nil
+            end
+        end)
+    inspectToggle.BackgroundColor3 = Color3.fromRGB(70,15,50)
+    RegTheme(inspectToggle, "Primary")
+
+    -- Khung hiển thị thông tin Part
+    local infoFrame = Instance.new("Frame", partScroll)
+    infoFrame.LayoutOrder, infoFrame.Size, infoFrame.BackgroundColor3 = 2, UDim2.new(1, 0, 0, 110), Color3.fromRGB(15, 15, 15)
+    infoFrame.BackgroundTransparency = 0
+    Corner(infoFrame); Stroke(infoFrame, Color3.fromRGB(0, 191, 255), 1); RegTheme(infoFrame, "Input")
+    
+    local infoLabel = Instance.new("TextLabel", infoFrame)
+    infoLabel.Size, infoLabel.Position, infoLabel.BackgroundTransparency = UDim2.new(1, -10, 1, -10), UDim2.new(0, 5, 0, 5), 1
+    infoLabel.TextColor3, infoLabel.TextSize, infoLabel.Font = Color3.fromRGB(200,200,200), 10, Enum.Font.Code
+    infoLabel.TextWrapped, infoLabel.TextYAlignment, infoLabel.TextXAlignment = true, Enum.TextYAlignment.Top, Enum.TextXAlignment.Left
+    infoLabel.Text = "Chưa bật chế độ click.\nHãy bật công tắc phía trên."
+
+    -- Nút Copy Path
+    local copyBtn = Instance.new("TextButton", partScroll)
+    copyBtn.LayoutOrder, copyBtn.Size, copyBtn.BackgroundColor3 = 3, UDim2.new(1, 0, 0, 34), Color3.fromRGB(55,12,40)
+    copyBtn.BackgroundTransparency, copyBtn.Text = 0, "📋 COPY ĐƯỜNG DẪN (PATH)"
+    copyBtn.TextColor3, copyBtn.TextSize, copyBtn.Font = Color3.fromRGB(255,255,255), 10, Enum.Font.GothamBold
+    copyBtn.TextXAlignment = Enum.TextXAlignment.Center
+    Corner(copyBtn); Stroke(copyBtn); RegTheme(copyBtn, "Secondary")
+    
+    Track(copyBtn.MouseButton1Click:Connect(function()
+        if currentTarget then
+            pcall(function() setclipboard(currentTarget:GetFullName()) end)
+            copyBtn.Text = "✅ ĐÃ COPY LÊN CLIPBOARD!"
+            task.wait(1.5)
+            copyBtn.Text = "📋 COPY ĐƯỜNG DẪN (PATH)"
+        else
+            copyBtn.Text = "❌ CHƯA CHỌN VẬT THỂ NÀO"
+            task.wait(1.5)
+            copyBtn.Text = "📋 COPY ĐƯỜNG DẪN (PATH)"
+        end
+    end))
+
+    -- Logic khi click chuột
+    Track(UserInputService.InputBegan:Connect(function(input, gameProcessed)
+        if gameProcessed or not isInspecting then return end
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            if tick() - lastClickTime < 0.1 then return end
+            lastClickTime = tick()
+            local target = mouse.Target
+            if target and target:IsA("BasePart") then
+                currentTarget = target
+                local pName = target.Name
+                local pClass = target.ClassName
+                local pPath = target:GetFullName()
+                local pPos = target.Position
+                
+                infoLabel.Text = string.format(
+                    "📌 Tên: %s\n📦 Code: %s\n📂 Path: %s\n📍 X:%.1f, Y:%.1f, Z:%.1f",
+                    pName, pClass, pPath, pPos.X, pPos.Y, pPos.Z
+                )
+                infoLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+                
+                if highlightBox then highlightBox:Destroy() end
+                highlightBox = Instance.new("BoxHandleAdornment")
+                highlightBox.Adornee = target
+                highlightBox.AlwaysOnTop = true
+                highlightBox.Size = target.Size + Vector3.new(0.1, 0.1, 0.1)
+                highlightBox.Transparency = 0.5
+                highlightBox.Color3 = Color3.fromRGB(0, 255, 255)
+                highlightBox.Parent = target
+            else
+                infoLabel.Text = "❌ Không tìm thấy Part nào ở vị trí này."
+                infoLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+                if highlightBox then highlightBox:Destroy(); highlightBox = nil end
+            end
+        end
+    end))
+end
+
 -- TAB MISC
 do
     local miscScroll = Instance.new("ScrollingFrame", ContentContainer)
@@ -921,7 +1033,7 @@ do
     end))
 
     local tabBtn = Instance.new("TextButton", SidebarScroll)
-    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 2, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
+    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 5, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
     tabBtn.BackgroundTransparency, tabBtn.Text = 0, " ⚙️ MISC"
     tabBtn.TextColor3, tabBtn.TextSize, tabBtn.Font = Color3.fromRGB(255,255,255), 8, Enum.Font.Gotham
     tabBtn.TextXAlignment = Enum.TextXAlignment.Left
@@ -1075,7 +1187,6 @@ do
         {Name = "🌸 Hồng Pastel", Bg = Color3.fromRGB(70, 15, 50)}, {Name = "🌙 Đêm Đen Sâu", Bg = Color3.fromRGB(15, 16, 22)},
         {Name = "🔥 Đỏ Lửa", Bg = Color3.fromRGB(70, 10, 15)}, {Name = "🌊 Xanh Đại Dương", Bg = Color3.fromRGB(10, 22, 50)},
     }
-    -- [FIX] gán vào biến đã khai báo ở ngoài (không dùng "local function")
     ApplyTheme = function(newBaseColor)
         State.ThemeBase = newBaseColor
         local primary, secondary = newBaseColor:Lerp(Color3.new(1,1,1), 0.08), newBaseColor:Lerp(Color3.new(1,1,1), 0.15)
@@ -1147,7 +1258,6 @@ do
     local colorListLayout = Instance.new("UIListLayout", colorDropList)
     colorListLayout.Padding = UDim.new(0, 3)
     Instance.new("UIPadding", colorDropList).PaddingRight = UDim.new(0, 8)
-    -- [FIX] gán vào biến đã khai báo ở ngoài
     UpdateAllStrokes = function(target)
         if target == "None" then for _, s in ipairs(AllUIStrokes) do if s then s.Transparency = 1 end end
         elseif target == "Rainbow" then for _, s in ipairs(AllUIStrokes) do if s then s.Transparency = 0 end end
@@ -1197,7 +1307,7 @@ do
     end))
 
     local tabBtn = Instance.new("TextButton", SidebarScroll)
-    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 3, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
+    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 6, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
     tabBtn.BackgroundTransparency, tabBtn.Text = 0, " 🛡️ BYPASS"
     tabBtn.TextColor3, tabBtn.TextSize, tabBtn.Font = Color3.fromRGB(255,255,255), 8, Enum.Font.Gotham
     tabBtn.TextXAlignment = Enum.TextXAlignment.Left
@@ -1274,7 +1384,7 @@ do
     end))
 
     local tabBtn = Instance.new("TextButton", SidebarScroll)
-    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 4, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
+    tabBtn.LayoutOrder, tabBtn.Size, tabBtn.BackgroundColor3 = 7, UDim2.new(1, 0, 0, 26), Color3.fromRGB(70,15,50)
     tabBtn.BackgroundTransparency, tabBtn.Text = 0, " 📦 CẤU HÌNH"
     tabBtn.TextColor3, tabBtn.TextSize, tabBtn.Font = Color3.fromRGB(255,255,255), 8, Enum.Font.Gotham
     tabBtn.TextXAlignment = Enum.TextXAlignment.Left
@@ -1431,7 +1541,6 @@ do
     CreateACToggle(4, "🌀 Anti-Fling", "AntiFling")
     CreateACToggle(5, "🔗 Network Owner Fix", "NetworkOwner")
 
-    -- Hook các nút Config
     Track(delBtn.MouseButton1Click:Connect(function()
         refreshAllDropdowns(); delDropFrame.Visible = not delDropFrame.Visible; ldDropFrame.Visible = false
     end))
@@ -1704,46 +1813,5 @@ local charNow = localPlayer.Character
 if charNow then local humNow = charNow:FindFirstChildOfClass("Humanoid"); if humNow then HookHumanoid(humNow) end end
 Track(localPlayer.CharacterAdded:Connect(function(char)
     task.wait(0.5); local hum = char:WaitForChild("Humanoid", 5)
-    if hum then HookHumanoid(hum); task.wait(0.2); ApplyBypassNow() end
+    if hum then HookHumanoid(hum) end
 end))
-
-local function DoNoclip()
-    if not BypassState.Noclip then return end
-    local char = localPlayer.Character; if not char then return end
-    for _, part in ipairs(char:GetDescendants()) do
-        if part:IsA("BasePart") and part.CanCollide then part.CanCollide = false end
-    end
-end
-Track(RunService.Stepped:Connect(DoNoclip))
-Track(RunService.Heartbeat:Connect(DoNoclip))
-
-Track(UserInputService.JumpRequest:Connect(function()
-    if not BypassState.InfiniteJump then return end
-    local char = localPlayer.Character; local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if hum then pcall(function() hum:ChangeState(Enum.HumanoidStateType.Jumping) end) end
-end))
-
-local function ForceNetworkOwner()
-    pcall(function()
-        local char = localPlayer.Character; if not char then return end
-        local hrp = char:FindFirstChild("HumanoidRootPart"); if hrp then hrp:SetNetworkOwner(localPlayer) end
-    end)
-end
-Track(localPlayer.CharacterAdded:Connect(function() task.wait(1); ForceNetworkOwner() end))
-task.spawn(function() task.wait(2); ForceNetworkOwner() end)
-
--- ═════════════════ INIT ═════════════════
-pcall(function()
-    ApplyTheme(Color3.fromRGB(15, 16, 22))
-end)
-pcall(function()
-    State.StrokeColor = Color3.fromRGB(0, 191, 255)
-    for _, s in ipairs(AllUIStrokes) do if s then s.Transparency = 0; s.Color = State.StrokeColor end end
-end)
-RefreshStartupLabel()
-Track(flowerBtn.MouseButton1Click:Connect(function()
-    if not flowerBtn.Parent then return end
-    MainFrame.Visible = not MainFrame.Visible
-    if MainFrame.Visible then flowerBtn.Text = "✕"; fStroke.Color = Color3.fromRGB(255, 80, 80) else flowerBtn.Text = "🌸"; fStroke.Color = Color3.fromRGB(255, 105, 180) end
-end))
-print("[VzNamHub : Toạ Độ + Bypass] ✅ Loaded - Full Info + Bypass FIXED Edition")
