@@ -222,7 +222,7 @@ function UI:CreateWindow(cfg)
     do
         local GLOW_R = 1                            -- góc bo ánh sáng (0 = vuông, số lớn = bo tròn). Dùng thẳng số này, KHÔNG cộng off
         local GAP  = 6                              -- khe trống giữa viền khung script và ánh sáng (tăng = cách xa hơn)
-        local FADE = {0.66, 0.78, 0.88, 0.94, 0.98}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
+        local FADE = {0.66, 0.74, 0.82, 0.88, 0.92, 0.95, 0.97, 0.99}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
         for i, tr in ipairs(FADE) do
             local off = GAP + (i - 1)
             local ring = New("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
