@@ -226,25 +226,25 @@ function UI:CreateWindow(cfg)
             local off = GAP + (i - 1)
             local ring = New("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
                 Size = UDim2.new(1, off * 2, 1, off * 2), ZIndex = 0}, main)
-            Corner(ring, 1 + off); Stroke(ring, C.Glow, 1, tr)
+            Corner(ring, 0 + off); Stroke(ring, C.Glow, 1, tr)
         end
     end
     local uiScale = New("UIScale", {}, main)
 
     -- ---------- header ----------
     local header = New("Frame", {Name = "Header", Size = UDim2.new(1, 0, 0, 30), Active = true}, main)
-    local logo = New("Frame", {Position = UDim2.fromOffset(9, 2), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = Color3.fromRGB(8, 12, 30)}, header)
-    Corner(logo, 14); Stroke(logo, Color3.fromRGB(45, 70, 130), 1.5)
+    local logo = New("Frame", {Position = UDim2.fromOffset(2, -10), Size = UDim2.fromOffset(38, 38), ZIndex = 5, BackgroundColor3 = Color3.fromRGB(8, 12, 30)}, header)
+    Corner(logo, 19); Stroke(logo, Color3.fromRGB(45, 70, 130), 1.5)
     if cfg.Logo then
         local img = New("ImageLabel", {Size = UDim2.fromScale(1, 1), Image = cfg.Logo, ScaleType = Enum.ScaleType.Crop}, logo)
-        Corner(img, 14)
+        Corner(img, 19)
     else
         -- chữ R nghiêng, xanh, giống logo hơn
-        New("TextLabel", {Size = UDim2.fromScale(1, 1), Text = "<i>R</i>", RichText = true, Font = Enum.Font.GothamBlack, TextSize = 17, TextColor3 = C.Accent}, logo)
+        New("TextLabel", {Size = UDim2.fromScale(1, 1), Text = "<i>R</i>", RichText = true, Font = Enum.Font.GothamBlack, TextSize = 22, ZIndex = 6, TextColor3 = C.Accent}, logo)
     end
     local title = T3("TextLabel", {Position = UDim2.fromOffset(45, 0), Size = UDim2.new(1, -120, 1, 0), Font = F_B, TextSize = S.Win, TextColor3 = C.Text, RichText = true}, header)
     function W:SetTitle(name, sub)
-        title.Text = '<font color="rgb(16,158,255)"><stroke color="rgb(16,158,255)" thickness="3" joins="miter">' .. tostring(name) .. '</stroke></font>' .. (sub and (" : " .. tostring(sub)) or "")
+        title.Text = '<font face="GothamBlack" color="rgb(16,158,255)">' .. tostring(name) .. '</font>' .. (sub and (" : " .. tostring(sub)) or "")
     end
     W:SetTitle(cfg.Title or "VzNam Hub", cfg.Sub)
     New("Frame", {Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = C.Line, BackgroundTransparency = 0.2}, main)
