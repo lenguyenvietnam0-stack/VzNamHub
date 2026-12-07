@@ -26,8 +26,8 @@ local C = {
     Window  = Color3.fromRGB(6, 8, 24),
     Panel   = Color3.fromRGB(10, 11, 16),
     RPanel  = Color3.fromRGB(33, 34, 41),   -- panel phải: xám đậm (đo từ ảnh zoom)
-    Line    = Color3.fromRGB(130, 125, 110),  -- viền khung script + đường kẻ header: xám ngả vàng, mảnh
-    TabLine = Color3.fromRGB(112, 108, 98), -- viền trắng mỏng của 2 tab (sidebar / panel phải)
+    Line    = Color3.fromRGB(175, 178, 186),  -- viền khung script + đường kẻ header: xám trắng nhạt, mảnh
+    TabLine = Color3.fromRGB(235, 235, 235), -- viền trắng mỏng của 2 tab (sidebar / panel phải)
     CardBg  = Color3.fromRGB(9, 10, 13),
     Row     = Color3.fromRGB(34, 35, 42),
     RowDown = Color3.fromRGB(52, 53, 62),
@@ -45,7 +45,8 @@ local C = {
     Select  = Color3.fromRGB(26, 27, 33),
 }
 -- độ trong suốt (0 = đặc, 1 = trong hoàn toàn)
-local T = {Main = 0.4, Panel = 0.13, RPanel = 0.1, Card = 0.05, Row = 0.03, Input = 0.05}
+-- Panel = sidebar, RPanel = panel phải, Card = khung "Secret Quest Sea 1" chứa chữ
+local T = {Main = 1, Panel = 0.13, RPanel = 0.1, Card = 0.05, Row = 0.03, Input = 0.05}
 
 local F_B, F_M, F_R = Enum.Font.GothamBold, Enum.Font.GothamMedium, Enum.Font.Gotham
 local F_INFO = F_R
@@ -216,16 +217,16 @@ function UI:CreateWindow(cfg)
     local main = New("Frame", {Name = "Main", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(753, 430), BackgroundColor3 = C.Window, BackgroundTransparency = T.Main}, holder)
     Corner(main, 6)
     -- viền khung script (xám ngả vàng, mảnh)
-    Stroke(main, C.Line, 1, 0)
+    Stroke(main, C.TabLine, 0.7, 0.1)
     -- ÁNH SÁNG TRẮNG TOẢ NHẠT DẦN: viền khung -> KHE trống (GAP) -> ánh sáng trắng dịu, mờ dần ra ngoài (không có đường viền cứng)
     do
         local GAP  = 6                              -- khe trống giữa viền khung script và ánh sáng (tăng = cách xa hơn)
-        local FADE = {0.72, 0.82, 0.9, 0.95, 0.98}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
+        local FADE = {0.66, 0.78, 0.88, 0.94, 0.98}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
         for i, tr in ipairs(FADE) do
             local off = GAP + (i - 1)
             local ring = New("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
                 Size = UDim2.new(1, off * 2, 1, off * 2), ZIndex = 0}, main)
-            Corner(ring, 3 + off); Stroke(ring, C.Glow, 1, tr)
+            Corner(ring, 1 + off); Stroke(ring, C.Glow, 1, tr)
         end
     end
     local uiScale = New("UIScale", {}, main)
@@ -243,15 +244,15 @@ function UI:CreateWindow(cfg)
     end
     local title = T3("TextLabel", {Position = UDim2.fromOffset(45, 0), Size = UDim2.new(1, -120, 1, 0), Font = F_B, TextSize = S.Win, TextColor3 = C.Text, RichText = true}, header)
     function W:SetTitle(name, sub)
-        title.Text = '<font color="rgb(16,158,255)">' .. tostring(name) .. '</font>' .. (sub and (" : " .. tostring(sub)) or "")
+        title.Text = '<font color="rgb(16,158,255)"><stroke color="rgb(16,158,255)" thickness="3" joins="miter">' .. tostring(name) .. '</stroke></font>' .. (sub and (" : " .. tostring(sub)) or "")
     end
-    W:SetTitle(cfg.Title or "RealKid Hub", cfg.Sub)
-    New("Frame", {Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = C.Line, BackgroundTransparency = 0.3}, main)
+    W:SetTitle(cfg.Title or "VzNam Hub", cfg.Sub)
+    New("Frame", {Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = C.Line, BackgroundTransparency = 0.2}, main)
     Draggable(header, holder, W._conns)
 
     -- ---------- sidebar ----------
     local left = New("Frame", {Position = UDim2.fromOffset(6, 36), Size = UDim2.fromOffset(216, 390), BackgroundColor3 = C.Panel, BackgroundTransparency = T.Panel}, main)
-    Corner(left, 5); Stroke(left, C.TabLine, 1, 0)
+    Corner(left, 5); Stroke(left, C.TabLine, 0.7, 0.1)
     local sbox = New("Frame", {Position = UDim2.fromOffset(6, 6), Size = UDim2.new(1, -12, 0, 30), BackgroundColor3 = C.Input, BackgroundTransparency = T.Input}, left)
     Corner(sbox, 6)
     MagIcon(sbox, 17, C.Text, UDim2.fromOffset(16, 15))
@@ -268,7 +269,7 @@ function UI:CreateWindow(cfg)
 
     -- ---------- panel phải ----------
     local right = New("Frame", {Position = UDim2.fromOffset(227, 36), Size = UDim2.fromOffset(520, 390), BackgroundColor3 = C.RPanel, BackgroundTransparency = T.RPanel}, main)
-    Corner(right, 5); Stroke(right, C.TabLine, 1, 0)
+    Corner(right, 5) -- khung chức năng: không viền
     local pTitle = T3("TextLabel", {Position = UDim2.fromOffset(6, 0), Size = UDim2.new(1, -50, 0, 30), Font = F_B, TextSize = S.Page, TextColor3 = C.Text, TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd}, right)
     W._title = pTitle
     local cInput = New("TextBox", {Position = UDim2.fromOffset(6, 3), Size = UDim2.new(1, -44, 0, 24), BackgroundColor3 = C.Input, BackgroundTransparency = T.Input, Font = F_M, TextSize = 12, TextColor3 = C.Text,
@@ -564,8 +565,8 @@ end
 
 -- ============================== VÍ DỤ (execute file này là hiện UI luôn) ==============================
 local Win = UI:CreateWindow({
-    Title = "RealKid Hub",
-    Sub = "Blox Fruits",
+    Title = "VzNam Hub",
+    Sub = "Blox Fruit",
     -- Logo = "rbxassetid://XXXXXXXX",        -- ảnh logo R xanh (góc trái tiêu đề)
     -- ToggleIcon = "rbxassetid://XXXXXXXX",  -- ảnh icon ngựa của nút bật/tắt
 })
