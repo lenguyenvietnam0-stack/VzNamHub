@@ -220,20 +220,21 @@ function UI:CreateWindow(cfg)
     Stroke(main, C.TabLine, 0.7, 0.1)
     -- ÁNH SÁNG TRẮNG TOẢ NHẠT DẦN: viền khung -> KHE trống (GAP) -> ánh sáng trắng dịu, mờ dần ra ngoài (không có đường viền cứng)
     do
+        local GLOW_R = 0                            -- góc bo ánh sáng (0 = vuông, số lớn = bo tròn). Dùng thẳng số này, KHÔNG cộng off
         local GAP  = 6                              -- khe trống giữa viền khung script và ánh sáng (tăng = cách xa hơn)
         local FADE = {0.66, 0.78, 0.88, 0.94, 0.98}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
         for i, tr in ipairs(FADE) do
             local off = GAP + (i - 1)
             local ring = New("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
                 Size = UDim2.new(1, off * 2, 1, off * 2), ZIndex = 0}, main)
-            Corner(ring, 0 + off); Stroke(ring, C.Glow, 1, tr)
+            Corner(ring, GLOW_R); Stroke(ring, C.Glow, 1, tr)
         end
     end
     local uiScale = New("UIScale", {}, main)
 
     -- ---------- header ----------
     local header = New("Frame", {Name = "Header", Size = UDim2.new(1, 0, 0, 30), Active = true}, main)
-    local logo = New("Frame", {Position = UDim2.fromOffset(2, -10), Size = UDim2.fromOffset(38, 38), ZIndex = 5, BackgroundColor3 = Color3.fromRGB(8, 12, 30)}, header)
+    local logo = New("Frame", {Position = UDim2.fromOffset(2, -10), Size = UDim2.fromOffset(38, 38), ZIndex = 10, BackgroundColor3 = Color3.fromRGB(8, 12, 30)}, main)
     Corner(logo, 19); Stroke(logo, Color3.fromRGB(45, 70, 130), 1.5)
     if cfg.Logo then
         local img = New("ImageLabel", {Size = UDim2.fromScale(1, 1), Image = cfg.Logo, ScaleType = Enum.ScaleType.Crop}, logo)
@@ -249,6 +250,7 @@ function UI:CreateWindow(cfg)
     W:SetTitle(cfg.Title or "VzNam Hub", cfg.Sub)
     New("Frame", {Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = C.Line, BackgroundTransparency = 0.2}, main)
     Draggable(header, holder, W._conns)
+    Draggable(logo, holder, W._conns)
 
     -- ---------- sidebar ----------
     local left = New("Frame", {Position = UDim2.fromOffset(6, 36), Size = UDim2.fromOffset(216, 390), BackgroundColor3 = C.Panel, BackgroundTransparency = T.Panel}, main)
