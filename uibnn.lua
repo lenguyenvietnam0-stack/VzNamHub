@@ -220,9 +220,9 @@ function UI:CreateWindow(cfg)
     Stroke(main, C.TabLine, 0.7, 0.1)
     -- ÁNH SÁNG TRẮNG TOẢ NHẠT DẦN: viền khung -> KHE trống (GAP) -> ánh sáng trắng dịu, mờ dần ra ngoài (không có đường viền cứng)
     do
-        local GLOW_R = 1                            -- góc bo ánh sáng (0 = vuông, số lớn = bo tròn). Dùng thẳng số này, KHÔNG cộng off
+        local GLOW_R = 0                            -- góc bo ánh sáng (0 = vuông, số lớn = bo tròn). Dùng thẳng số này, KHÔNG cộng off
         local GAP  = 6                              -- khe trống giữa viền khung script và ánh sáng (tăng = cách xa hơn)
-        local FADE = {0.66, 0.74, 0.82, 0.88, 0.92, 0.95, 0.97, 0.99}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
+        local FADE = {0.55, 0.7, 0.82, 0.9, 0.96}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
         for i, tr in ipairs(FADE) do
             local off = GAP + (i - 1)
             local ring = New("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
@@ -234,14 +234,14 @@ function UI:CreateWindow(cfg)
 
     -- ---------- header ----------
     local header = New("Frame", {Name = "Header", Size = UDim2.new(1, 0, 0, 30), Active = true}, main)
-    local logo = New("Frame", {Position = UDim2.fromOffset(2, -10), Size = UDim2.fromOffset(38, 38), ZIndex = 10, BackgroundColor3 = Color3.fromRGB(8, 12, 30)}, main)
-    Corner(logo, 19); Stroke(logo, Color3.fromRGB(45, 70, 130), 1.5)
+    local logo = New("Frame", {Position = UDim2.fromOffset(9, 2), Size = UDim2.fromOffset(28, 28), ZIndex = 10, BackgroundColor3 = Color3.fromRGB(8, 12, 30)}, main)
+    Corner(logo, 14); Stroke(logo, Color3.fromRGB(45, 70, 130), 1.5)
     if cfg.Logo then
         local img = New("ImageLabel", {Size = UDim2.fromScale(1, 1), Image = cfg.Logo, ScaleType = Enum.ScaleType.Crop}, logo)
-        Corner(img, 19)
+        Corner(img, 14)
     else
         -- chữ R nghiêng, xanh, giống logo hơn
-        New("TextLabel", {Size = UDim2.fromScale(1, 1), Text = "<i>R</i>", RichText = true, Font = Enum.Font.GothamBlack, TextSize = 22, ZIndex = 6, TextColor3 = C.Accent}, logo)
+        New("TextLabel", {Size = UDim2.fromScale(1, 1), Text = "<i>R</i>", RichText = true, Font = Enum.Font.GothamBlack, TextSize = 17, ZIndex = 6, TextColor3 = C.Accent}, logo)
     end
     local title = T3("TextLabel", {Position = UDim2.fromOffset(45, 0), Size = UDim2.new(1, -120, 1, 0), Font = F_B, TextSize = S.Win, TextColor3 = C.Text, RichText = true}, header)
     function W:SetTitle(name, sub)
