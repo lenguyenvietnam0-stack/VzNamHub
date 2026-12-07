@@ -195,7 +195,7 @@ local function Draggable(handle, target, conns)
         if dragging and IsMove(i) then
             local d = i.Position - startIn
             if d.Magnitude > 6 then st.moved = true end
-            target.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+            target.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + math.floor(d.X + 0.5), startPos.Y.Scale, startPos.Y.Offset + math.floor(d.Y + 0.5)) -- làm tròn pixel để ánh sáng không nhấp nháy
         end
     end))
     return st
@@ -220,9 +220,9 @@ function UI:CreateWindow(cfg)
     Stroke(main, C.TabLine, 0.7, 0.1)
     -- ÁNH SÁNG TRẮNG TOẢ NHẠT DẦN: viền khung -> KHE trống (GAP) -> ánh sáng trắng dịu, mờ dần ra ngoài (không có đường viền cứng)
     do
-        local GLOW_R = 1                            -- góc bo ánh sáng (0 = vuông, số lớn = bo tròn). Dùng thẳng số này, KHÔNG cộng off
-        local GAP  = 5                              -- khe trống giữa viền khung script và ánh sáng (tăng = cách xa hơn)
-        local FADE = {0.55, 0.7, 0.82, 0.9, 0.96}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
+        local GLOW_R = 0                            -- góc bo ánh sáng (0 = vuông, số lớn = bo tròn). Dùng thẳng số này, KHÔNG cộng off
+        local GAP  = 6                              -- khe trống giữa viền khung script và ánh sáng (tăng = cách xa hơn)
+        local FADE = {0.66, 0.78, 0.88, 0.94, 0.98}  -- độ trong suốt từng lớp, từ SÁT KHE ra NGOÀI. Số đầu nhỏ = trắng hơn; thêm số = toả rộng hơn
         for i, tr in ipairs(FADE) do
             local off = GAP + (i - 1)
             local ring = New("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
